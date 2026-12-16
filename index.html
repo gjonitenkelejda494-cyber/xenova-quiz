@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="9 道生活题，测测你带团队时最像哪种小动物。"><meta name="theme-color" content="#fffaf0">
+<meta name="description" content="9 道生活题，测测你的管理者物种。"><meta name="theme-color" content="#fffaf0">
 <link rel="icon" href="data:,"><title>管理者珍稀物种图鉴 · 星途天下</title>
 <style>
 :root{--ink:#352e29;--muted:#71675c;--gold:#ffce52;--warm:#fff4ce;--border:#eae3d9;--tint:#fff4ce;--deep:#6f4b11}
@@ -53,8 +53,6 @@ mark{display:inline-block;background:linear-gradient(0deg,transparent 9%,#ffda79
 .share{width:100%;max-width:400px;box-shadow:0 4px 12px #63523f10;margin:0 auto;aspect-ratio:1620/2520}
 .tip{font-size:13px;text-align:center;margin:11px 0;color:#665b4f}
 .private strong{font-size:15px;color:var(--deep)}
-.private{font-size:15px;border-radius:17px;padding:16px 17px;background:var(--tint);margin:16px 0}
-.private p{margin:6px 0 0}
 details{margin:14px 0;background:#fff;border-radius:16px;border:1px solid var(--border);padding:15px 14px}
 summary{font-size:15px;cursor:pointer;font-weight:700}
 details p{margin:12px 0;font-size:15px}
@@ -70,7 +68,7 @@ details img{width:150px;margin:0 auto 12px}
 .choice{font-size:1rem}
 .thumb b{font-size:clamp(12px,3.5vw,15px)}
 .trait, .minor, .foot,.header, .tip{font-size:14px}
-.private,summary,details p{font-size:16px}
+summary,details p{font-size:16px}
 .tiny{font-size:13px}
 nav b{font-size:14px}
 .foot{margin-top:5px}
@@ -78,7 +76,7 @@ nav b{font-size:14px}
 @media(max-width:350px){.thumb b{font-size:12px;padding:3px}.choice{gap:9px;padding:11px}}
 @media(max-height:730px){nav{padding:8px 2px}.question{padding:14px 17px}.question h2{font-size:19px}.choices{gap:8px}.choice{padding:12px}.action{min-height:46px}.tabs{margin-bottom:8px}.sharebox{max-width:344px}}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.intro h1,.title,.class-title,.private strong{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif}
+.intro h1,.title,.class-title{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif}
 .intro h1{transform:rotate(-1deg);font-weight:900}
 nav b{letter-spacing:.5px}
 nav b:before{content:"✦";color:#c48726;padding-right:5px}
@@ -88,7 +86,7 @@ nav b:before{content:"✦";color:#c48726;padding-right:5px}
 .sharebox,.share{border-radius:10px}
 #save{background:var(--tint);color:var(--deep);border-color:transparent;box-shadow:0 2px 0 #6644140e}
 .tabs{background:var(--tint);color:var(--deep)}
-.private strong,.class-title{font-size:19px}
+.class-title{font-size:19px}
 .private{line-height:1.75}
 .classbox{border-radius:18px;padding:0;overflow:hidden}
 .classbox summary{list-style:none;color:var(--deep);padding:17px 16px;display:flex;align-items:center;justify-content:space-between;gap:5px}
@@ -113,23 +111,51 @@ nav b:before{content:"✦";color:#c48726;padding-right:5px}
 .classbox .class-title{font:650 clamp(14px,4.2vw,18px)/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
 .classbox summary{padding:16px 14px}
 #save{margin:14px 0 15px}
+.brand{letter-spacing:1px}
+.brand em{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:1.4px;margin-left:7px}
+.cover{text-align:center;margin-top:9px;padding:26px 13px 18px;box-shadow:0 6px 16px #9569290c}
+.cover h1{font:900 clamp(26px,7.95vw,40px)/1.38 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.4px;white-space:nowrap}
+.motto{font-size:clamp(13px,3.8vw,17px);margin:9px 0 13px;line-height:1.57;color:#65584b}
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 2px;margin:12px 0 21px}
+.entry{display:flex;align-items:center;justify-content:flex-end;flex-direction:column;min-width:0}
+.entry img{display:block;width:100%;height:clamp(63px,12.5vh,134px);height:clamp(63px,12.5svh,134px);object-fit:contain}
+.entry span{display:block;border-radius:20px;background:var(--tint);color:var(--deep);font-size:clamp(12px,3.48vw,17px);font-weight:650;line-height:1.7;margin-top:2px;padding:0 7px;white-space:nowrap}
+.cover .action{margin:0 0 12px}
+.cover .minor,.cover+.foot{font-size:clamp(11px,3.25vw,14px)}
+.copy{background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin:15px 0 14px}
+.copy strong{font-size:16px;color:var(--deep)}
+.copy button{background:var(--tint);color:var(--deep);font-size:14px;min-height:33px;border-radius:20px;padding:5px 15px;font-weight:600}
+.copy p{margin:7px 0 2px;font-size:16px;line-height:1.7;user-select:text;-webkit-user-select:text}
+@media(max-width:355px){.entry span{padding:0 4px}.cover{padding-left:8px;padding-right:8px}.cover h1{font-size:25px}.motto{font-size:13px}}
+@media(max-height:740px){.cover{padding-top:17px;padding-bottom:11px;margin-top:5px}.motto{line-height:1.4;margin:5px 0;font-size:13px}.lineup{gap:9px 2px;margin:7px 0 15px}.entry img{height:11.5vh;height:11.5svh}.cover h1{font-size:min(7.9vw,31px)}.cover .action{min-height:44px;padding:8px;margin-bottom:7px}.cover+.foot{padding-top:7px}}
+@media(max-height:610px){.cover{padding-top:14px}.lineup{gap:6px 1px;margin:4px 0 12px}.entry img{height:10.5vh;height:10.5svh}.entry span{font-size:12px;line-height:1.55}.motto{font-size:12px}.cover .action{font-size:15px}.cover .minor{font-size:11px}}
 </style></head><body>
 <main id="app"></main>
 <noscript>请用浏览器打开文件，并允许页面运行 JavaScript。</noscript>
 <script>
-const species=[["顺手牵头羊","没人起头时，你总能带着大家干起来。","这事我牵头，咱们一起干。",["新项目刚启动，你按大伙儿的长处分好工，","自己先挑了最难的那一件。","群名还没来得及改，活儿已经干上了。"],"","你能让大家知道从哪儿开始，也愿意先扛起难的那一块。下次可以把牵头的机会留给想试试的人，你来帮他解决最难的那一步。",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你能让每个人都有机会说上话。","刚才你想说什么来着？",["会上两个方案争得难分难解。","你问一直没插上话的小陈：“你怎么看？”","最后，大家全票通过了第三个方案。"],"","你能发现谁有想法却还没开口。下次碰到争论，先让大家各写一条建议再讨论，说不定还有第四个好主意。",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"","你善于换个角度，把普通的事讲得有意思。下次冒出好几个点子时，可以请团队挑一个，用半小时做个小样。",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你多问一句，全组少改八版。","等一下，咱们问清楚了吗？",["客户说：“你们这份方案有点大。”","你问：“是预算大，还是文件大？”","“邮箱发不出去。”全组准点下班。"],"","你能听出一句话里有几种意思。开始分工前，先和对方确认到底要解决什么，大家就能把力气花在点子上。",2,"ffe4db","903d28","ff9274","问得准"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，从今年的到我刚毕业的都有。”"],"","你擅长把意外想在前头。下次把你准备的备用清单发给大家，一人认领一样。你也能背个小包了。",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸得具体，新人越讲越有底气。","这张图讲得真清楚！",["新人第一次汇报，讲完问你：“还行吗？”","你说：“这张图，能借我给客户讲讲吗？”","他回：“图可以借，人也可以。”"],"","你能说清楚一个人究竟哪里做得好，让他知道自己的长处。下一次，真可以请他亲自去讲那张图。",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"","你能从一个具体需求想到合适的人。介绍双方认识时，说清楚为什么想到他们俩，后面聊起来就顺了。",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"","你在意外面前能迅速找出一件眼下能做的事。顺手告诉团队谁接着做什么，就能把你的镇定传给大家。",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议，明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"","你听得出大家讨论了半天，还有哪件事没定。结束前再用半分钟说清谁来做、什么时候做完，往往还能少开一次会。",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
-const questions=[["你在群里问“晚上吃什么”，五个人全回了“随便”。你会回哪句？",[[0,"“那就老地方，六点半。我来订桌，能到的扣个 1。”"],[3,"“我确认一下，你们说的随便，包括楼下那家沙县吗？”"],[1,"“小刘能吃辣吗？老张带孩子吗？小王下班过来远不远？”"],[8,"“吃火锅。不同意的直接报店名，光说不吃不算。”"]]],["你去帮朋友搬家。一开门，客厅里全是纸箱，连个落脚的地方都没有。你会说什么？",[[4,"“剪刀、胶带、记号笔我都带了。你说，先拆哪个？”"],[5,"“这都是你一个人打包的？搬家公司真该请你当师傅！”"],[6,"“我认识个搬家师傅，上次连我家的钢琴都搬上去了。要不叫他来？”"],[2,"“这两箱书先别拆，铺块桌布，咱就有饭桌了。”"]]],["朋友在群里发了个两百块的大红包。你抢到一分钱。你会干吗？",[[7,"收下。反正这一秒钟，我也没干别的。"],[2,"截图发群里：“这笔巨款，存三年定期合适吗？”"],[5,"发个占半个屏幕的“谢谢老板”，再配六朵玫瑰。"],[3,"点开领取详情。钱可以少，得知道谁拿走了大头。"]]],["家族群里，你妈连发两条 59 秒的语音。你的第一反应是？",[[8,"直接打过去：“妈，您就说让我买啥，买几斤？”"],[4,"先戴耳机，再把音量调到最小。"],[7,"先不点开。凭经验，过一会儿她还会补一句。"],[0,"我先听，听完给全家发个文字版。"]]],["公园里，两位大爷下棋。你看了十分钟，一颗棋子都没动。你会干吗？",[[2,"拍段视频，配上字幕“没卡，他俩还在想”。"],[7,"找个小板凳坐下。我倒要看看，这步棋能想多久。"],[3,"小声问一句：“现在该谁走了？”"],[5,"好不容易等到一位大爷动了棋子，赶紧喊声“好棋！”"]]],["你和三个朋友刚逛完商场，门外下起了大雨，谁也没带伞。你会怎么办？",[[1,"看谁穿得最少，赶紧把人往里拉：“别站风口，我这儿暖和。”"],[6,"给在楼上上班的老王打电话：“借把伞呗，最好能装下四个人。”"],[0,"“我来叫车，你们去取寄存的包，咱们地下车库见。”"],[7,"找个地方坐下：“刚才谁说想再逛一会儿来着？机会来了。”"]]],["朋友头一回烤蛋糕，中间塌了个大坑。他端出来问“是不是挺失败的？”你怎么接？",[[5,"先尝一口：“这边烤得焦焦的最好吃！这块归我了啊。”"],[1,"“你忙活半天了，先坐下。喜欢吃软的还是脆的？你先挑。”"],[2,"“把冰淇淋倒进去。现在它叫火山蛋糕。”"],[4,"“等我一下。我带了奶油和草莓，正好填上。”"]]],["玩密室逃脱，六个人在第一间屋里找了半天线索，连门都没打开。你准备怎么办？",[[3,"“等一下，刚才大家都在推，有人拉过吗？”"],[8,"按铃要提示。咱们买的是一小时，可不能全用在第一间。"],[4,"掏出刚进门时拿的小本子。我把开场那段话记下来了。"],[6,"“带咱们进来的小哥我认识。我问问他。”"]]],["约好九点出发去郊游。八点五十九分，朋友在群里发了张被窝照，问“我还来得及吗？”你回什么？",[[6,"“你楼上老周也去，我让他顺路捎上你。”"],[0,"“你去洗脸。小李叫车，我买早饭。十分钟后楼下见。”"],[8,"“我们先走，定位发你了。到了直接来找我们。”"],[1,"“还有谁没出门？正好凑一车。”"]]]];
+const species=[["顺手牵头羊","没人起头时，你总能带着大家干起来。","这事我牵头，咱们一起干。",["新项目刚启动，你按大伙儿的长处分好工，","自己先挑了最难的那一件。","群名还没来得及改，活儿已经干上了。"],"我就问了句“周末有人爬山吗”，现在他们叫我领队，还问包不包保险。","",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你能让每个人都有机会说上话。","刚才你想说什么来着？",["会上两个方案争得难分难解。","你问一直没插上话的小陈：“你怎么看？”","最后，大家全票通过了第三个方案。"],"我端水端得有多平？吃鸳鸯锅，连漏勺都得一边一把。","",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"预算才两百，我连上台领奖时假装惊讶的表情都练好了。","",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你多问一句，全组少改八版。","等一下，咱们问清楚了吗？",["客户说：“你们这份方案有点大。”","你问：“是预算大，还是文件大？”","“邮箱发不出去。”全组准点下班。"],"眼看就要推倒重来了，我弱弱地问了句：“你打开的是哪一版？”","",2,"ffe4db","903d28","ff9274","问得准"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，从今年的到我刚毕业的都有。”"],"我出门带两把伞。另一把，给出门前笑我带伞的人。","",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸得具体，新人越讲越有底气。","这张图讲得真清楚！",["新人第一次汇报，讲完问你：“还行吗？”","你说：“这张图，能借我给客户讲讲吗？”","他回：“图可以借，人也可以。”"],"我夸朋友做饭有天赋。现在他炒个青菜，都得给我开视频。","",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"人脉有多广不好说，反正我通讯录里有十七个王师傅，没一个重样的。","",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"临时让我上台讲两句，我淡定地掏出了保温杯。光拧盖子就争取了十秒。","",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议，明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"本来想开个会，宣布以后少开会。想了想，发了条微信。","",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
 const classes=[["刘学政","识己识人","为什么有人爱牵头，有人习惯先把细节想全？刘学政老师会用盖洛普优势，和你聊聊自己擅长什么、怎么给团队分工。"],["夏鹏","信任与协作","明明是好心提醒，怎么一开口就让人不想听了？夏鹏老师会从真诚、逻辑和共情三个方面，聊聊怎样把话说开、把事情谈拢。"],["张卓","组织机会","每天都忙得很，哪些事值得你主动争取？张卓老师会用职场跃迁七步法，和你一起梳理组织机会地图和贵人地图。"]];
-function rank(answers){
- const scores=species.map(()=>0);
- let seed=2166136261;
- answers.forEach((v,k)=>{scores[questions[k][1][v][0]]++;seed=Math.imul(seed^(v+1),16777619)});
- const lot=scores.map((_,i)=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0});
- return scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a]||lot[b]-lot[a]||a-b)
+const questions=[["你在群里问“晚上吃什么”，五个人全回了“随便”。你会回哪句？",[[0,"“老地方，六点半。我跟老板熟，我订桌，能来的扣个 1。”",6,3],[3,"“我确认一下，你们说的随便，包括楼下那家沙县吗？”",1,2],[1,"“小刘能吃辣吗？老张带孩子吗？小王下班过来远不远？”",4,4],[8,"“五分钟内没人报店名，就吃最近那家。倒计时开始。”",0,4]]],["你去帮朋友搬家。一开门，客厅里全是纸箱，连个落脚的地方都没有。你会说什么？",[[4,"“剪刀、胶带、记号笔我都带了。你说，先拆哪个？”",0,4],[5,"“这都是你一个人打包的？搬家公司真该请你当师傅！”",1,3],[3,"“等一下，我先问清楚。咱们是往里搬，还是往外搬？”",8,3],[2,"“这两箱书先别拆，铺块桌布，咱就有饭桌了。”",7,3]]],["朋友在群里发了个两百块的大红包。你抢到一分钱。你会干吗？",[[7,"收下。反正这一秒钟，我也没干别的。",8,1],[2,"把截图做成一张“年度分红到账”的海报，隆重感谢群主。",5,1],[5,"带头鼓掌：“老板大气！两百块的局，连我都分到股份了。”",0,2],[3,"先问一句：“这是两百块，还是两百个包？够群里一人一个吗？”",1,1]]],["家族群里，你妈连发两条 59 秒的语音。你的第一反应是？",[[8,"直接打过去：“妈，您就说让我买啥，买几斤？”",3,3],[4,"先在备忘录画两栏：家里要办的事，和隔壁家的事。",2,2],[7,"先泡杯茶，备好瓜子。上回她说“家里出大事了”，是君子兰开花了。",4,3],[0,"听完给全家分工：“哥去接爸，我去买菜。妈，您歇会儿。”",6,1]]],["公园里，两位大爷下棋。你看了十分钟，一颗棋子都没动。你会干吗？",[[2,"发给爱看棋的朋友，配上解说：“双方正在用意念交战。”",6,2],[7,"拧开保温杯，坐上随身的小马扎。没事，我能等到他们吃晚饭。",4,2],[6,"给隔壁王大爷打电话：“您念叨半个月的棋友，我找着俩！”",5,3],[5,"好不容易等到一位大爷动了棋子，赶紧喊声“好棋！”",7,1]]],["你和三个朋友刚逛完商场，门外下起了大雨，谁也没带伞。你会怎么办？",[[1,"“想等雨停还是打车？刚烫头的先说，今天这发型可太好看了。”",5,3],[6,"给在楼上上班的老王打电话：“借把伞呗，最好能装下四个人。”",7,2],[0,"“我来叫车，你们去取寄存的包，咱们地下车库见。”",8,4],[7,"找个地方坐下：“刚才谁说想再逛一会儿来着？机会来了。”",2,4]]],["朋友头一回烤蛋糕，中间塌了个大坑。他端出来问“是不是挺失败的？”你怎么接？",[[5,"先尝一口：“这边烤得焦焦的最好吃！这块归我了啊。”",1,4],[1,"“你想听点建议，还是想让我陪你把它吃光？我都行。”",3,1],[2,"“天才啊！这坑放个冰淇淋球，咱开店就卖火山蛋糕。”",5,4],[4,"“等我一下。我带了奶油和草莓，正好填上。”",2,3]]],["玩密室逃脱，六个人在第一间屋里找了半天线索，连门都没打开。你准备怎么办？",[[3,"“等一下，刚才大家都在推，有人拉过吗？”",2,4],[8,"按铃要提示。咱们买的是一小时，可不能全用在第一间。",0,1],[4,"掏出刚进门时拿的小本子。我把开场那段话记下来了。",3,1],[6,"“我朋友是这家的密室设计师。要不我问问他，这门是道具吗？”",3,1]]],["约好九点出发去郊游。八点五十九分，朋友在群里发了张被窝照，问“我还来得及吗？”你回什么？",[[6,"“你楼上老周也去，我让他顺路捎上你。”",4,4],[0,"“你洗脸，小李叫车，我买早饭。十分钟后楼下见。”",8,2],[8,"“我们先走，定位发你了。到了直接来找我们。”",7,2],[1,"“有人赶时间吗？能等的陪你，想先走的先走，咱们山脚见。”",6,2]]]];
+// Direct counts always win. Supporting actions only distinguish ties.
+// Where these coincide, prefer specific evidence, then the more collective situation.
+// Priorities reflect feedback and team decisions, ahead of solo reactions.
+const contextPriority=[6,4,1,3,2,7,9,8,5]
+function scoreAnswers(answers){
+ const results=species.map((_,id)=>({id,hits:0,support:0,depth:0,context:0}));
+ answers.forEach((v,k)=>{
+   const [primary,,secondary,specificity]=questions[k][1][v];
+   const direct=results[primary];
+   direct.hits++;
+   direct.depth+=specificity;
+   direct.context=Math.max(direct.context,contextPriority[k]);
+   results[secondary].support++;
+ });
+ return results.sort((a,b)=>b.hits-a.hits||b.support-a.support||b.depth-a.depth||b.context-a.context)
 }
+function rank(answers){return scoreAnswers(answers).map(s=>s.id)}
 function candidates(i){return [0,3,6].map(x=>i%3+x)}
 
-const media={"cards":["square1.jpg","square2.jpg","square3.jpg","square4.jpg","square5.jpg","square6.jpg","square7.jpg","square8.jpg","square9.jpg","square10.jpg","square11.jpg","square12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAOEAQMAAADDgG14AAAABlBMVEUAAAD///+l2Z/dAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAGNElEQVR4nO2dW27jSgxEawe9/11yBzXQy/2Uk4xNZ3DvOR9BnFiiUWCRhKxuyR8mRMT3E6iaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKomEKj6n1NVI2X7W/djO0DTj+5Y352KiAeoGmROD+54gDsCd/Tgjge4I97hjtKOQPXleabh7N3sM/ymu1MRUahayBzjjh1qjqmroneUww70R32oP2oxONZrN3V2ag8bZievT0VEoWoHmSPcUag5oq42iN5xQUf2x6aOneu3dorqjqixTUSjqskc4w411YOas0FdLfQO05H9j00dOzXYdI2o+7qsvchUiHiAqiZzDnDHDjXHB9RV0ztER/YvTB2Vaby6jm/DdnPXOoSJ2ICqInOEO06oOSfU1Z1C79DlDdyR5Y4v7+7+/o8BIj5A1ULm9OCOB7ij4I4e3PEAd5TX3bFiOHD4pmxaXN7NU2uIaFQ1mbMGdxh3GHeswR3GHX7dHdF/IdbNROecc1HHnvrydijS7WRFRKHqhMmcHdwh3DFh3LGDO4Q7/sIdOt42fbM1Lt+6/cdw8ciPkxJxA1VPyBzhjgNqzgTuEO44wB0Z7vBy+Vb3sv1tdSP0cKNtIaJRVWSOcEeh5hxQV03vEP3x16YO9Zd9prNfH2p4uV7nHouzENGoKjLHuOOCmuMD6mrQOzboyE6eOlaD0fm37suv86/DXsy3l4xMRKOqyZwN4Q5Tc3xAXRW9Y4OOrI9OHdHfnzNMUcP7uotHUwhNe/wQUagaZI5xh6k5pq4Weofoj/6FqaOyWj5+cbuufPivlp+HiEZVkznCHQPUnNJqQV0VvaOCO8rb3BH9Aq3VjDVvSni+b1jc5buF7UQ0qorMEe7YoeYEdbXFG7jjAHdEgjt2bh8o0dGe+Ird3gyk9S48RBSqiswR7mih5lxQV3foHQ244+JNU0e0b1vd7zycc7WLoO52ZSbiBqqekDkFd5iaY+rqBr3jhI6s5KlDj5O0p6tjz83GRavYJ/NaLyIKVQuZs4E7TM0RdVX0DtEf/cGpozymKE+/PVn1dbNPj/t/EPEAVS92Ocgc4Y6g5vjgYQ7cYXqH6MglYeqodEfVQ1cr2W+P1ff2CSSiUfWgkDnCHabmbFBXd+gdB3Tki12OW330g92Jv3qs53DPzzQ76elLIhpVTebs4A5Rc0RdPQl6hy4t6MhKmTq+sRB9fYPz/A8vPtQJEY2qB2SOcYepOaaumt5xQn90cn/U3QWy9i2rx2VVuq+2tFyTTsQJVBWZc4A7JnCHcMcB7pjAHfqpO9y/tx2MLtZ3ktyOUvGzfa2JuIOqJnN2cIeoOdRVX9A7REf26/1xZ37652qp1ZO9B91fECLiBqqazDkR7hjAHcYdJ8IdA7jD73SHxq/BuluY14u75gdCeHxq+tM7n4lYUFVkzgXuMDVH1FXRO0x/dMrU4eY6+Xwvz+p2nyH2N0YuEzFQtYXMacGPouY04I4W3CHc8bI7dLDacfD2ylnl5tlaGmMTcQNVK2ROBXds4I4K7qjgjg3c8Zo7VqxVvZiu7MzLwXa+uCOog4hGVZE5a3CHcYdwxxrcYdyhn+xOXKeWm4dMPFndXhZLz4n4AFULmWPcsVNtgTtEXRW9I+jI3mtBrQ9vnzpKfXH38Ih5+dZXm37p2f45RBSqnojMMe4wNUfUVdE7TH903tSh5qJDt4tyf9TB6sTqGT4FEYWqInNOcIeoORXqaseuCb3jgI4cU1q0L1/LnOmKy7BFz7OR6+Sr55UPbyOiUPWAzDHu8J4K1BxTV03vMP1RGf3xJL61kGu9qXEholHVZI5wxw41xxfU1QvccYI7/ImpozJ90bXeT/l+Ox0vIaJR1WSOcYepORvU1Q7TOy7oyE5xx8DtPoPDjDVH1OJuaCIeoGqcSpA5xh0DuCNOJXCHcccA7ojX3fEZgogJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKqi6l8RZE4CgaoJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQ/wdV/wDMRiVvAo5hsAAAAABJRU5ErkJggg==","course":"course.png"};
+const media={"cards":["note1.jpg","note2.jpg","note3.jpg","note4.jpg","note5.jpg","note6.jpg","note7.jpg","note8.jpg","note9.jpg","note10.jpg","note11.jpg","note12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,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","course":"course.png"};
 // All dates refer to calendar days in Hangzhou (UTC+8).
 const START=Date.UTC(2026,11,26)/86400000;
 const chinaDay=(now=Date.now())=>Math.floor((now+28800000)/86400000);
@@ -217,9 +243,14 @@ const wishes=[
 ;
 function nav(){
 const gallery=state==='gallery',demo=state==='demo';
-return '<nav><b>管理者珍稀物种图鉴</b>'+btn(gallery?'返回':demo?'回图鉴':'翻图鉴',gallery?'return':'gallery','navBtn')+'</nav>'}
+return '<nav>'+(state==='home'?'<b class="brand">星途天下<em>XENOVA</em></b>':'<b>管理者珍稀物种图鉴</b>')+btn(gallery?'返回':demo?'回图鉴':'翻图鉴',gallery?'return':'gallery','navBtn')+'</nav>'}
 function home(){
-return '<section class="paper tape intro"><h1><span>管理者</span><mark>珍稀物种图鉴</mark></h1><div class="parade">'+[0,1,2].map(animal).join('')+'</div><p class="lead">能把一群说“随便”的人<br>约出来吃顿饭，<br><b>你就有管理经验。</b></p>'+btn('测测我是哪只','start')+'<p class="minor">9 道生活题 · 不用登录 · 不用传照片</p></section><p class="foot">星途天下 XENOVA · 趣味小测，仅供娱乐<br>你的选择只留在当前页面。</p>'}
+ return '<section class="paper tape cover"><h1>管理者<mark>珍稀物种图鉴</mark></h1>'+
+ '<p class="motto">能把一群说“随便”的人约出来吃饭，<br>你就有管理经验。</p>'+
+ '<div class="lineup">'+species.map((s,i)=>'<div class="entry" style="'+colors(i)+'">'+animal(i)+'<span>'+s[0]+'</span></div>').join('')+'</div>'+
+ btn('测测我的管理者物种','start')+'<p class="minor">9 道生活题 · 不用登录 · 不用传照片</p></section>'+
+ '<p class="foot">趣味小测，仅供娱乐。你的选择只留在当前页面。</p>'
+}
 function question(){
 const [title,opts]=questions[step],v=answers[step],answered=v!==undefined;
 return '<div class="track">'+questions.map((q,j)=>'<span class="'+(j===step?'now':j<step?'done':'')+'"></span>').join('')+'</div>'+
@@ -270,13 +301,31 @@ async function savePoster(a){
  if(a.isConnected)zoom(true);
 }
 
+function captionCard(i,guess){
+ const msg=guess?['猜猜我是哪只？只报字母，咱们不翻旧账。','凭你对我的了解，选一个。知道得太多的朋友请克制。','三选一，猜猜我是哪只？答对没奖，答错我假装没看见。'][i%3]:species[i][4];
+ return '<div class="copy"><div class="row"><strong>朋友圈配文</strong>'+btn('复制文案','copy','copybtn')+'</div><p id="caption">'+msg+'</p></div>'
+}
+async function copyCaption(b){
+ const line=document.getElementById('caption');
+ if(!line)return;
+ try{
+   await navigator.clipboard.writeText(line.textContent);
+   b.textContent='已复制';
+ }catch(err){
+   const range=document.createRange(),sel=window.getSelection();
+   range.selectNodeContents(line);sel.removeAllRanges();sel.addRange(range);
+   let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+   if(ok)sel.removeAllRanges();
+   b.textContent=ok?'已复制':'长按下方文字复制'
+ }
+}
 function result(){
 const i=selected,s=species[i],pic=tab?9+i%3:i,cls=classes[s[6]],demo=state==='demo',t=tab?'猜猜卡'+(i%3+1):s[0];
 const desc=tab?'猜猜我最像哪一只？'+candidates(i).map(x=>species[x][0]+'，'+species[x][10]).join('、'):s[0]+'。'+s[1]+s[3].join('')+wishes[i].join('');
 return '<section style="'+colors(i)+'"><div class="tabs">'+btn(demo?'物种卡样张':'我的物种卡','card',tab?'':'on')+btn('让朋友猜','guess',tab?'on':'')+'</div>'+
 '<div class="sharebox"><img class="share" id="sharepic" style="visibility:hidden" data-pic="'+pic+'" data-desc="'+desc+'" alt="'+desc+'"><div id="loadtip" aria-live="polite">'+(tab?'正在生成猜猜卡…':'正在写下你的寄语…')+'</div></div>'+
 '<a class="action" id="save" aria-disabled="true" download="管理者珍稀物种图鉴-'+t+'.jpg">保存海报</a>'+
-(!demo&&!tab?'<div class="private"><strong>带团队时的你 · 仅自己可见</strong><p>你的口头禅是“'+s[2]+'”</p><p>'+s[5]+'</p></div>'+courseDetails(cls):'')+
+captionCard(i,tab)+(!demo&&!tab?courseDetails(cls):'')+
 btn(demo?'回到图鉴':'重新测一次',demo?'gallery':'start','ghost')+'<p class="foot">星途天下 · 趣味小测，仅供娱乐<br>海报倒计时按生成当天计算。</p></section>'
 }
 function draw(top=true){
@@ -292,6 +341,7 @@ if(e.target.closest('#save')){
  return
 }
 const b=e.target.closest('button[data-do]');if(!b)return;const d=b.dataset.do;
+if(d==='copy'){copyCaption(b);return}
 if(d==='zoom'){zoom();return}
 if(d==='retry'){updateImage(true);return}
 if(d==='start'){answers=[];step=0;state='quiz';selected=-1;tab=0}
