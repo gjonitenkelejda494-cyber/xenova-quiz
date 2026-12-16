@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="9 道生活题，测测你的管理者物种。"><meta name="theme-color" content="#fffaf0">
+<meta name="description" content="12 道情境题，测测你的管理者物种。"><meta name="theme-color" content="#fffaf0">
 <link rel="icon" href="data:,"><title>管理者珍稀物种图鉴 · 星途天下</title>
 <style>
 :root{--ink:#352e29;--muted:#71675c;--gold:#ffce52;--warm:#fff4ce;--border:#eae3d9;--tint:#fff4ce;--deep:#6f4b11}
@@ -129,33 +129,48 @@ nav b:before{content:"✦";color:#c48726;padding-right:5px}
 @media(max-width:355px){.entry span{padding:0 4px}.cover{padding-left:8px;padding-right:8px}.cover h1{font-size:25px}.motto{font-size:13px}}
 @media(max-height:740px){.cover{padding-top:17px;padding-bottom:11px;margin-top:5px}.motto{line-height:1.4;margin:5px 0;font-size:13px}.lineup{gap:9px 2px;margin:7px 0 15px}.entry img{height:11.5vh;height:11.5svh}.cover h1{font-size:min(7.9vw,31px)}.cover .action{min-height:44px;padding:8px;margin-bottom:7px}.cover+.foot{padding-top:7px}}
 @media(max-height:610px){.cover{padding-top:14px}.lineup{gap:6px 1px;margin:4px 0 12px}.entry img{height:10.5vh;height:10.5svh}.entry span{font-size:12px;line-height:1.55}.motto{font-size:12px}.cover .action{font-size:15px}.cover .minor{font-size:11px}}
+.question h2:focus{outline:0}
+.question h2{line-height:1.45;font-size:clamp(18px,5.05vw,22px);margin-top:7px}
+.question{padding:16px 18px}
+.track{padding-bottom:14px}
+.choice{line-height:1.52;min-height:60px;padding:12px 14px}
+.choice i{font-size:14px}
+.choice span{flex:1;min-width:0}
+.qfoot{margin:12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.qfoot .prev{padding:8px 5px;margin:0;color:#796342;min-height:42px;font-size:14px;font-weight:650;white-space:nowrap}
+.qfoot .tip{margin:0;color:var(--muted);font-size:12px;text-align:right}
+@media(max-height:740px),(max-width:355px){
+ .track{padding-bottom:10px}.question{padding:13px 15px}.question h2{font-size:18px;margin-top:4px}
+ .choices{gap:8px;margin-top:12px}.choice{font-size:15px;line-height:1.45;padding:10px 11px;gap:9px;min-height:52px}
+ .qfoot{margin-top:6px}.qfoot .tip{font-size:11px}
+}
+@media(max-height:585px){.choice{font-size:14px;padding:8px 10px;min-height:44px}.question h2{font-size:17px}.choices{gap:7px}.choice i{width:25px;font-size:13px;line-height:25px}.track{padding-bottom:9px}}
 </style></head><body>
 <main id="app"></main>
 <noscript>请用浏览器打开文件，并允许页面运行 JavaScript。</noscript>
 <script>
-const species=[["顺手牵头羊","没人起头时，你总能带着大家干起来。","这事我牵头，咱们一起干。",["新项目刚启动，你按大伙儿的长处分好工，","自己先挑了最难的那一件。","群名还没来得及改，活儿已经干上了。"],"我就问了句“周末有人爬山吗”，现在他们叫我领队，还问包不包保险。","",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你能让每个人都有机会说上话。","刚才你想说什么来着？",["会上两个方案争得难分难解。","你问一直没插上话的小陈：“你怎么看？”","最后，大家全票通过了第三个方案。"],"我端水端得有多平？吃鸳鸯锅，连漏勺都得一边一把。","",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"预算才两百，我连上台领奖时假装惊讶的表情都练好了。","",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你多问一句，全组少改八版。","等一下，咱们问清楚了吗？",["客户说：“你们这份方案有点大。”","你问：“是预算大，还是文件大？”","“邮箱发不出去。”全组准点下班。"],"眼看就要推倒重来了，我弱弱地问了句：“你打开的是哪一版？”","",2,"ffe4db","903d28","ff9274","问得准"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，从今年的到我刚毕业的都有。”"],"我出门带两把伞。另一把，给出门前笑我带伞的人。","",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸得具体，新人越讲越有底气。","这张图讲得真清楚！",["新人第一次汇报，讲完问你：“还行吗？”","你说：“这张图，能借我给客户讲讲吗？”","他回：“图可以借，人也可以。”"],"我夸朋友做饭有天赋。现在他炒个青菜，都得给我开视频。","",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"人脉有多广不好说，反正我通讯录里有十七个王师傅，没一个重样的。","",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"临时让我上台讲两句，我淡定地掏出了保温杯。光拧盖子就争取了十秒。","",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议，明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"本来想开个会，宣布以后少开会。想了想，发了条微信。","",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
+const species=[["顺手牵头羊","你一起头，大家就跟着动起来了。","这事我牵头，咱们一起干。",["新项目刚建群，你先认领了最难的活儿。","小李接过报价，小陈约好了客户。","群名还叫“新建群聊”，活儿分完了。"],"我就问了句“周末有人爬山吗”，现在他们叫我领队，还问包不包保险。","",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你总能听见那个还没开口的人。","刚才你想说什么来着？",["会上，两拨人为了选甲还是选乙吵翻了。","你问一直没插上话的小陈：“你说呢？”","小陈讲完，大家一致选了丙。"],"我端水端得有多平？吃鸳鸯锅，连漏勺都得一边一把。","",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"预算才两百，我连上台领奖时假装惊讶的表情都练好了。","",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你喊一声“等一下”，全组少踩一个坑。","等一下，先核对一遍。",["同事正要下单，你喊：“等一下！”","“咱们才十个人，怎么点了一百杯奶茶？”","差一点，全组下午就一个任务：喝。"],"我一般不拦着大家。除非付款页面上那个零，比咱们说好的多一个。","",0,"ffe4db","903d28","ff9274","会把关"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，你电脑哪年买的？”"],"我出门带两把伞。另一把，给出门前笑我带伞的人。","",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸到点子上，新人就有了底气。","刚才那个例子，讲得真好！",["新人第一次汇报，紧张得一直低头念稿。","你说：“这个例子讲得比我还清楚！”","他把稿子一合：“那我再举俩！”"],"我夸朋友做饭有天赋。现在他炒个青菜，都得给我开视频。","",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"人脉有多广不好说，反正我通讯录里有十七个王师傅，没一个重样的。","",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"临时让我上台讲两句，我淡定地掏出了保温杯。光拧盖子就争取了十秒。","",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"本来想开个会，宣布以后少开会。想了想，发了条微信。","",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
 const classes=[["刘学政","识己识人","为什么有人爱牵头，有人习惯先把细节想全？刘学政老师会用盖洛普优势，和你聊聊自己擅长什么、怎么给团队分工。"],["夏鹏","信任与协作","明明是好心提醒，怎么一开口就让人不想听了？夏鹏老师会从真诚、逻辑和共情三个方面，聊聊怎样把话说开、把事情谈拢。"],["张卓","组织机会","每天都忙得很，哪些事值得你主动争取？张卓老师会用职场跃迁七步法，和你一起梳理组织机会地图和贵人地图。"]];
-const questions=[["你在群里问“晚上吃什么”，五个人全回了“随便”。你会回哪句？",[[0,"“老地方，六点半。我跟老板熟，我订桌，能来的扣个 1。”",6,3],[3,"“我确认一下，你们说的随便，包括楼下那家沙县吗？”",1,2],[1,"“小刘能吃辣吗？老张带孩子吗？小王下班过来远不远？”",4,4],[8,"“五分钟内没人报店名，就吃最近那家。倒计时开始。”",0,4]]],["你去帮朋友搬家。一开门，客厅里全是纸箱，连个落脚的地方都没有。你会说什么？",[[4,"“剪刀、胶带、记号笔我都带了。你说，先拆哪个？”",0,4],[5,"“这都是你一个人打包的？搬家公司真该请你当师傅！”",1,3],[3,"“等一下，我先问清楚。咱们是往里搬，还是往外搬？”",8,3],[2,"“这两箱书先别拆，铺块桌布，咱就有饭桌了。”",7,3]]],["朋友在群里发了个两百块的大红包。你抢到一分钱。你会干吗？",[[7,"收下。反正这一秒钟，我也没干别的。",8,1],[2,"把截图做成一张“年度分红到账”的海报，隆重感谢群主。",5,1],[5,"带头鼓掌：“老板大气！两百块的局，连我都分到股份了。”",0,2],[3,"先问一句：“这是两百块，还是两百个包？够群里一人一个吗？”",1,1]]],["家族群里，你妈连发两条 59 秒的语音。你的第一反应是？",[[8,"直接打过去：“妈，您就说让我买啥，买几斤？”",3,3],[4,"先在备忘录画两栏：家里要办的事，和隔壁家的事。",2,2],[7,"先泡杯茶，备好瓜子。上回她说“家里出大事了”，是君子兰开花了。",4,3],[0,"听完给全家分工：“哥去接爸，我去买菜。妈，您歇会儿。”",6,1]]],["公园里，两位大爷下棋。你看了十分钟，一颗棋子都没动。你会干吗？",[[2,"发给爱看棋的朋友，配上解说：“双方正在用意念交战。”",6,2],[7,"拧开保温杯，坐上随身的小马扎。没事，我能等到他们吃晚饭。",4,2],[6,"给隔壁王大爷打电话：“您念叨半个月的棋友，我找着俩！”",5,3],[5,"好不容易等到一位大爷动了棋子，赶紧喊声“好棋！”",7,1]]],["你和三个朋友刚逛完商场，门外下起了大雨，谁也没带伞。你会怎么办？",[[1,"“想等雨停还是打车？刚烫头的先说，今天这发型可太好看了。”",5,3],[6,"给在楼上上班的老王打电话：“借把伞呗，最好能装下四个人。”",7,2],[0,"“我来叫车，你们去取寄存的包，咱们地下车库见。”",8,4],[7,"找个地方坐下：“刚才谁说想再逛一会儿来着？机会来了。”",2,4]]],["朋友头一回烤蛋糕，中间塌了个大坑。他端出来问“是不是挺失败的？”你怎么接？",[[5,"先尝一口：“这边烤得焦焦的最好吃！这块归我了啊。”",1,4],[1,"“你想听点建议，还是想让我陪你把它吃光？我都行。”",3,1],[2,"“天才啊！这坑放个冰淇淋球，咱开店就卖火山蛋糕。”",5,4],[4,"“等我一下。我带了奶油和草莓，正好填上。”",2,3]]],["玩密室逃脱，六个人在第一间屋里找了半天线索，连门都没打开。你准备怎么办？",[[3,"“等一下，刚才大家都在推，有人拉过吗？”",2,4],[8,"按铃要提示。咱们买的是一小时，可不能全用在第一间。",0,1],[4,"掏出刚进门时拿的小本子。我把开场那段话记下来了。",3,1],[6,"“我朋友是这家的密室设计师。要不我问问他，这门是道具吗？”",3,1]]],["约好九点出发去郊游。八点五十九分，朋友在群里发了张被窝照，问“我还来得及吗？”你回什么？",[[6,"“你楼上老周也去，我让他顺路捎上你。”",4,4],[0,"“你洗脸，小李叫车，我买早饭。十分钟后楼下见。”",8,2],[8,"“我们先走，定位发你了。到了直接来找我们。”",7,2],[1,"“有人赶时间吗？能等的陪你，想先走的先走，咱们山脚见。”",6,2]]]];
-// Direct counts always win. Supporting actions only distinguish ties.
-// Where these coincide, prefer specific evidence, then the more collective situation.
-// Priorities reflect feedback and team decisions, ahead of solo reactions.
-const contextPriority=[6,4,1,3,2,7,9,8,5]
+const questions=[["群里约饭，五个人回了六句“随便”。第六句是“我真随便”。你接哪句？",[[1,"“先报忌口吧。上次是谁对香菜有意见来着？”",3,"约饭最怕大家说随便。幸好一问忌口，群立刻就活了。"],[3,"“先打个电话问问开不开门，上回咱们就扑了个空。”",2,"朋友负责查哪家好吃，我负责查人家今天上不上班。"],[8,"“再给大家一分钟。没人提名，就吃楼下那家。”",3,"给大家一分钟决定吃什么。五十九秒了，我已经走到楼下了。"],[0,"“我来订桌。老地方，六点半，能来的扣个 1。”",1,"说好我只管吃。到了饭店，服务员问我：“您订的那两桌，人齐了吗？”"]]],["朋友第一次做生日蛋糕，中间塌了个大坑。你凑过去一看，准备怎么救场？",[[5,"尝一口：“这奶油也太好吃了，盆底给我留着！”",1,"说蛋糕好吃怕他不信，我把打奶油的盆也刮干净了。"],[6,"给开甜品店的朋友打视频：“师傅，来个远程会诊。”",2,"朋友做的蛋糕塌了。三分钟后，我给蛋糕挂上了专家号。"],[4,"“我怕奶油不够，多带了盒草莓。来，铺满。”",2,"我带草莓的时候大家都说够了。蛋糕一塌，草莓紧急上岗。"],[7,"“没事，蜡烛照插，歌照唱。反正一会儿都得切。”",3,"蛋糕塌了我一点都不慌。反正蜡烛一吹，大家就要把它分了。"],[2,"“放个冰淇淋球进去！就叫它火山蛋糕。”",3,"蛋糕塌了？往里放个冰淇淋球，菜单上又能贵八块。"]]],["约好九点出发。八点五十九，朋友发来一张被窝照，问“我还来得及吗？”你怎么回？",[[7,"“不急，咱们正好找个地方坐下来吃早饭。”",1,"朋友迟到，我多吃一笼。一个补觉，一个补早饭。"],[0,"“你洗脸，我买早饭，小李叫车。十分钟后楼下见。”",2,"朋友刚起床，我已经把他的早饭、车和迟到理由安排好了。"],[6,"“你楼上老周也去，我问问他能不能捎你。”",3,"朋友睡过头了，我从通讯录里给他翻出一辆顺风车。"],[1,"“谁有事赶时间？你们先走，能等的跟我一起等。”",2,"有人想早走，有人想再睡会儿。第一次约郊游，我就带出了早晚两班。"],[8,"“定位发你了。我们先走，到了直接会合。”",2,"我的集合通知一般就两条。第一条是时间，第二条是定位。"]]],["帮朋友搬家。他说“就几个纸箱”，你一进门，看见了一座长城。你先干吗？",[[4,"打开背包，掏出胶带、剪刀和一把备用剪刀。",3,"我为什么带两把剪刀？因为第一把经常被我封进纸箱里。"],[2,"把最沉的书装进行李箱，给知识安上轮子。",2,"搬完一箱书我才知道，知识有重量，幸好箱子有轮子。"],[3,"拦住正要摞箱子的朋友：“等会儿，底下这箱是玻璃杯！”",3,"朋友搬家，我喊了一声“等一下”，救了六个玻璃杯。"],[5,"“连哪箱先拆都标好了？你这收纳水平能开课了！”",3,"帮朋友搬家，夸他纸箱标得好。他说下次搬家还叫我。"]]],["野餐刚摆好，天开始下雨了。大家一人抱着一盘菜看着你。你会先做什么？",[[3,"“先别卷垫子！车钥匙是不是还在上面？”",1,"别人收野餐垫，我负责喊“等一下”。上次差点把车钥匙卷成寿司。"],[4,"拿出包里多带的防水布，先给这桌菜盖上。",1,"人可以淋两滴，刚买的烤串不行。我包里有防水布。"],[0,"“我拎吃的，你们收垫子，咱们去亭子里集合。”",3,"野餐碰上下雨，我带队转移。到亭子一数，人齐，菜齐，连瓜子皮都没落下。"],[8,"“最近的餐厅就两百米，咱们直接转场吧。”",1,"野餐遇到下雨，大家还在看天气预报，我已经在看附近的菜单了。"],[7,"端着盘子往亭子里一坐：“正好，今天听雨吃瓜。”",2,"晴天叫野餐，下雨叫听雨品茶。反正这口西瓜我是吃定了。"]]],["去唱歌，前奏已经放了三遍，话筒还在桌上。你会怎么打破沉默？",[[2,"拿起话筒，用播天气预报的腔调把歌词念一遍。",1,"前奏响了三遍没人唱，我用播天气预报的语气念完了整首情歌。"],[5,"“小林，就等你那句高音呢！我手机都举好了。”",2,"朋友去唱歌带了嗓子。我带了满电的手机，和两只随时准备鼓掌的手。"],[1,"问问一直没点歌的朋友：“你想唱啥？我陪你。”",1,"别人去唱歌忙着点歌，我忙着问“你想唱哪首？我陪你”。散场一看，全是合唱。"],[6,"“隔壁包厢有个朋友是麦霸，我去借他唱两首。”",1,"唱歌没人开场，我去隔壁借了个麦霸。现在的问题是怎么还回去。"]]],["新人明天第一次见客户。彩排到一半，他说“要不还是你讲吧”。你会先说什么？",[[1,"“你是怕忘词，还是怕答不上来？先跟我说说。”",3],[4,"“我把客户常问的三个问题写成小抄了，给你垫底。”",2],[5,"“刚才那个例子，我一下就听懂了。就从这儿讲！”",3],[7,"“咱俩先坐下喝口水。就当跟我聊天，再来一遍。”",2]]],["公司要去大学招人，摊位只有一张桌子。隔壁已经把咖啡车开来了。你先干吗？",[[0,"“我去门口招呼人，你们一个聊岗位，一个收简历。”",3],[8,"把岗位和工资写大点，路过三秒就能看明白。",1],[2,"立块牌子：“隔壁提神，我们提薪。”",2],[6,"联系学生社团的朋友，请他带几个感兴趣的同学来聊。",2],[3,"“等一下，先扫扫桌上这张码，别又跳到去年的岗位了。”",1]]],["分享会刚开始，投影黑了。台下几十双眼睛齐刷刷看过来。你会怎么接？",[[6,"给隔壁会场发消息：“技术老师能借我五分钟吗？”",1],[2,"在白板上画个框，写上“第 1 页”。今天手动翻页。",3],[7,"“大家看我就行。”把话筒拿稳，照原计划开讲。",3],[8,"“那就跳过公司介绍，直接聊大家最关心的价格。”",2]]],["新款饭盒的样品到了。全组围着桌子等你说第一句话。你会说什么？",[[4,"“两种密封圈我都备了，这种不行咱就换。”",1],[1,"“客服同事呢？老款大家吐槽最多的是哪儿？”",2],[0,"“我先去打份饭。小陈拍照，小李计时，测测保温。”",2],[3,"“先别下大单。装点汤，放包里晃两圈试试。”",3],[5,"“这拉环谁加的？我一只手就能打开，太好用了！”",2]]],["客户明早要看样品。你查了一眼快递，它已经在隔壁市“旅行”两天了。你先做什么？",[[8,"直接打给客户：“先看实物视频行吗？现在就能看。”",3],[0,"“我去仓库取一套。小王联系司机，小李通知客户。”",1],[6,"问问客户附近的经销商，能不能先借一套。",3],[4,"拿出之前特意留在办公室的备用样品，打包。",3]]],["小店头一回直播。三分钟卖了三百单，大家激动得直拍桌子。你脱口而出哪句？",[[5,"“刚才是谁想到现场试吃的？你一咬，订单就来了！”",1],[7,"“都坐稳，先让主播把嘴里这口咽下去。咱按计划来。”",1],[3,"“等一下，咱标的是一箱的价，还是一瓶的价？”",2],[2,"“快，把镜头转过去！让大家看看老板笑成啥样了。”",1],[1,"“先听听仓库怎么说，今晚发得完吗？要多少人？”",1]]]];
+// Ties use evidence from both settings, then team decisions, then the
+// distinctiveness of the chosen behaviours. Equal cues from larger sets are rarer.
+// The last tie goes to the more relevant situation, never an animal ID.
+const contextPriority=[6,3,4,2,5,1,12,7,8,11,9,10]
 function scoreAnswers(answers){
- const results=species.map((_,id)=>({id,hits:0,support:0,depth:0,context:0}));
+ const result=species.map((_,id)=>({id,hits:0,life:0,team:0,both:0,signal:0,wide:0,context:0}))
  answers.forEach((v,k)=>{
-   const [primary,,secondary,specificity]=questions[k][1][v];
-   const direct=results[primary];
-   direct.hits++;
-   direct.depth+=specificity;
-   direct.context=Math.max(direct.context,contextPriority[k]);
-   results[secondary].support++;
- });
- return results.sort((a,b)=>b.hits-a.hits||b.support-a.support||b.depth-a.depth||b.context-a.context)
+   const [id,,signal]=questions[k][1][v],r=result[id]
+   r.hits++;if(k<6)r.life++;else r.team++;
+   r.both=Math.min(r.life,r.team)
+   r.signal+=signal; r.wide+=questions[k][1].length-4
+   r.context=Math.max(r.context,contextPriority[k])
+ })
+ return result.sort((a,b)=>b.hits-a.hits||b.both-a.both||b.team-a.team||b.signal-a.signal||b.wide-a.wide||b.context-a.context)
 }
 function rank(answers){return scoreAnswers(answers).map(s=>s.id)}
 function candidates(i){return [0,3,6].map(x=>i%3+x)}
 
-const media={"cards":["note1.jpg","note2.jpg","note3.jpg","note4.jpg","note5.jpg","note6.jpg","note7.jpg","note8.jpg","note9.jpg","note10.jpg","note11.jpg","note12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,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","course":"course.png"};
+const media={"cards":["scene1.jpg","scene2.jpg","scene3.jpg","scene4.jpg","scene5.jpg","scene6.jpg","scene7.jpg","scene8.jpg","scene9.jpg","scene10.jpg","scene11.jpg","scene12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAOEAQMAAADDgG14AAAABlBMVEUAAAD///+l2Z/dAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAGNElEQVR4nO2dW27jSgxEawe9/11yBzXQy/2Uk4xNZ3DvOR9BnFiiUWCRhKxuyR8mRMT3E6iaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKomEKj6n1NVI2X7W/djO0DTj+5Y352KiAeoGmROD+54gDsCd/Tgjge4I97hjtKOQPXleabh7N3sM/ymu1MRUahayBzjjh1qjqmroneUww70R32oP2oxONZrN3V2ag8bZievT0VEoWoHmSPcUag5oq42iN5xQUf2x6aOneu3dorqjqixTUSjqskc4w411YOas0FdLfQO05H9j00dOzXYdI2o+7qsvchUiHiAqiZzDnDHDjXHB9RV0ztER/YvTB2Vaby6jm/DdnPXOoSJ2ICqInOEO06oOSfU1Z1C79DlDdyR5Y4v7+7+/o8BIj5A1ULm9OCOB7ij4I4e3PEAd5TX3bFiOHD4pmxaXN7NU2uIaFQ1mbMGdxh3GHeswR3GHX7dHdF/IdbNROecc1HHnvrydijS7WRFRKHqhMmcHdwh3DFh3LGDO4Q7/sIdOt42fbM1Lt+6/cdw8ciPkxJxA1VPyBzhjgNqzgTuEO44wB0Z7vBy+Vb3sv1tdSP0cKNtIaJRVWSOcEeh5hxQV03vEP3x16YO9Zd9prNfH2p4uV7nHouzENGoKjLHuOOCmuMD6mrQOzboyE6eOlaD0fm37suv86/DXsy3l4xMRKOqyZwN4Q5Tc3xAXRW9Y4OOrI9OHdHfnzNMUcP7uotHUwhNe/wQUagaZI5xh6k5pq4Weofoj/6FqaOyWj5+cbuufPivlp+HiEZVkznCHQPUnNJqQV0VvaOCO8rb3BH9Aq3VjDVvSni+b1jc5buF7UQ0qorMEe7YoeYEdbXFG7jjAHdEgjt2bh8o0dGe+Ird3gyk9S48RBSqiswR7mih5lxQV3foHQ244+JNU0e0b1vd7zycc7WLoO52ZSbiBqqekDkFd5iaY+rqBr3jhI6s5KlDj5O0p6tjz83GRavYJ/NaLyIKVQuZs4E7TM0RdVX0DtEf/cGpozymKE+/PVn1dbNPj/t/EPEAVS92Ocgc4Y6g5vjgYQ7cYXqH6MglYeqodEfVQ1cr2W+P1ff2CSSiUfWgkDnCHabmbFBXd+gdB3Tki12OW330g92Jv3qs53DPzzQ76elLIhpVTebs4A5Rc0RdPQl6hy4t6MhKmTq+sRB9fYPz/A8vPtQJEY2qB2SOcYepOaaumt5xQn90cn/U3QWy9i2rx2VVuq+2tFyTTsQJVBWZc4A7JnCHcMcB7pjAHfqpO9y/tx2MLtZ3ktyOUvGzfa2JuIOqJnN2cIeoOdRVX9A7REf26/1xZ37652qp1ZO9B91fECLiBqqazDkR7hjAHcYdJ8IdA7jD73SHxq/BuluY14u75gdCeHxq+tM7n4lYUFVkzgXuMDVH1FXRO0x/dMrU4eY6+Xwvz+p2nyH2N0YuEzFQtYXMacGPouY04I4W3CHc8bI7dLDacfD2ylnl5tlaGmMTcQNVK2ROBXds4I4K7qjgjg3c8Zo7VqxVvZiu7MzLwXa+uCOog4hGVZE5a3CHcYdwxxrcYdyhn+xOXKeWm4dMPFndXhZLz4n4AFULmWPcsVNtgTtEXRW9I+jI3mtBrQ9vnzpKfXH38Ih5+dZXm37p2f45RBSqnojMMe4wNUfUVdE7TH903tSh5qJDt4tyf9TB6sTqGT4FEYWqInNOcIeoORXqaseuCb3jgI4cU1q0L1/LnOmKy7BFz7OR6+Sr55UPbyOiUPWAzDHu8J4K1BxTV03vMP1RGf3xJL61kGu9qXEholHVZI5wxw41xxfU1QvccYI7/ImpozJ90bXeT/l+Ox0vIaJR1WSOcYepORvU1Q7TOy7oyE5xx8DtPoPDjDVH1OJuaCIeoGqcSpA5xh0DuCNOJXCHcccA7ojX3fEZgogJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQqJpAoGoCgaoJBKqi6l8RZE4CgaoJBKomEKiaQKBqAoGqCQSqJhComkCgagKBqgkEqiYQ/wdV/wDMRiVvAo5hsAAAAABJRU5ErkJggg==","course":"course.png"};
 // All dates refer to calendar days in Hangzhou (UTC+8).
 const START=Date.UTC(2026,11,26)/86400000;
 const chinaDay=(now=Date.now())=>Math.floor((now+28800000)/86400000);
@@ -222,25 +237,12 @@ window.addEventListener('pageshow',()=>updateImage());
 window.addEventListener('focus',()=>updateImage());
 
 const app=document.getElementById('app');
+let locked=false;
 let answers=[],step=0,state='home',origin='home',selected=-1,tab=0;
 const btn=(label,act,cls='action')=>'<button type="button" class="'+cls+'" data-do="'+act+'">'+label+'</button>';
 const animal=i=>'<img src="'+media.animals[i]+'" alt="'+species[i][0]+'">';
 const colors=i=>'--tint:#'+species[i][7]+';--deep:#'+species[i][8];
-const wishes=[
-["愿你带的团队，抢着说「我来」时，","手速跟抢红包一样快。"],
-["愿大家开会时敢说「我不同意」，","聚餐时也敢说「我不吃香菜」。"],
-["愿你刚说「我有个不成熟的想法」，","就有人把白板推到你面前。"],
-["愿你带出一群会提问的人，","全组只剩年会节目单要改八版。"],
-["愿你刚说出「万一」两个字，","大家就开始抢答备用方案。"],
-["愿你夸过的新人都能独当一面，","你坐在台下，负责把手拍红。"],
-["愿你牵线的人一起干成大事，","庆功宴上，第一杯敬你。"],
-["愿你的团队遇到大事各有办法，","来敲你门，多半是问中午吃啥。"],
-["愿你带的团队，事情越做越大，","会越开越短，下班越来越准点。"],
-["愿你身边既有人一起扛事，","也有人记得帮你点杯少冰。"],
-["愿你们开会时什么话都敢说，","散会后还能同吃一锅火锅。"],
-["愿你们把难题聊成好主意，","再把庆功宴吃成家常便饭。"]
-]
-;
+const wishes=[["愿你带的团队抢着干活儿时，","手速跟抢红包一样快。"],["愿大家开会时敢说「我不同意」，","聚餐时也敢说「我不吃香菜」。"],["愿你刚说“我有个想法”，","就有人把白板推到你面前。"],["愿你替团队省下的冤枉钱，","年底都变成大家的年终奖。"],["愿你刚说出“万一”两个字，","大家就开始抢答备用方案。"],["愿你带的新人个个敢上台，","你在台下，光鼓掌就能瘦两斤。"],["愿你介绍认识的两个人，","下次约你，是请你吃庆功饭。"],["愿你带的团队遇事都能稳住，","唯一的慌张是“外卖拿错了”。"],["愿你带的团队，事情越做越大，","会越开越短，下班越来越准点。"],["愿你身边既有人一起扛事，","也有人记得帮你点杯少冰。"],["愿你们开会时什么话都敢说，","散会后还能同吃一锅火锅。"],["愿你们把难题聊成好主意，","再把庆功宴吃成家常便饭。"]];
 function nav(){
 const gallery=state==='gallery',demo=state==='demo';
 return '<nav>'+(state==='home'?'<b class="brand">星途天下<em>XENOVA</em></b>':'<b>管理者珍稀物种图鉴</b>')+btn(gallery?'返回':demo?'回图鉴':'翻图鉴',gallery?'return':'gallery','navBtn')+'</nav>'}
@@ -248,15 +250,16 @@ function home(){
  return '<section class="paper tape cover"><h1>管理者<mark>珍稀物种图鉴</mark></h1>'+
  '<p class="motto">能把一群说“随便”的人约出来吃饭，<br>你就有管理经验。</p>'+
  '<div class="lineup">'+species.map((s,i)=>'<div class="entry" style="'+colors(i)+'">'+animal(i)+'<span>'+s[0]+'</span></div>').join('')+'</div>'+
- btn('测测我的管理者物种','start')+'<p class="minor">9 道生活题 · 不用登录 · 不用传照片</p></section>'+
+ btn('测测我的管理者物种','start')+'<p class="minor">12 道情境题 · 不用登录 · 不用传照片</p></section>'+
  '<p class="foot">趣味小测，仅供娱乐。你的选择只留在当前页面。</p>'
 }
 function question(){
-const [title,opts]=questions[step],v=answers[step],answered=v!==undefined;
-return '<div class="track">'+questions.map((q,j)=>'<span class="'+(j===step?'now':j<step?'done':'')+'"></span>').join('')+'</div>'+
-'<section class="paper question"><div class="header">生活小测　0'+(step+1)+' / 09</div><h2>'+title+'</h2></section>'+
-'<div class="choices">'+opts.map((o,k)=>'<button type="button" class="choice '+(v===k?'picked':'')+'" aria-pressed="'+(v===k)+'" data-do="pick'+k+'"><i>'+'ABCD'[k]+'</i><span>'+o[1]+'</span></button>').join('')+'</div>'+
-(answered?'<div style="height:18px"></div>'+btn(step<8?'下一题':'看看我是哪只','next'):'<p class="tip">选最像你的那一个。</p>')+(step?btn('上一题','prev','prev'):btn('返回封面','home','prev'))
+ const [title,opts]=questions[step],v=answers[step]
+ const label=(step<6?'生活小测':'带队小测')+'　'+String(step+1).padStart(2,'0')+' / '+questions.length
+ return '<div class="track">'+questions.map((q,j)=>'<span class="'+(j===step?'now':j<step?'done':'')+'"></span>').join('')+'</div>'+
+ '<section class="paper question"><div class="header">'+label+'</div><h2 tabindex="-1">'+title+'</h2></section>'+
+ '<div class="choices">'+opts.map((o,k)=>'<button type="button" class="choice '+(v===k?'picked':'')+'" aria-pressed="'+(v===k)+'" data-do="pick'+k+'"><i>'+'ABCDE'[k]+'</i><span>'+o[1]+'</span></button>').join('')+'</div>'+
+ '<div class="qfoot">'+(step?btn('‹ 上一题','prev','prev'):btn('‹ 返回封面','home','prev'))+'<p class="tip">'+(step===questions.length-1?'选完这一题，直接看结果':'选你最先会做的，点选后自动翻页')+'</p></div>'
 }
 function gallery(){
 return '<h2 class="title"><mark>九只都到齐了</mark></h2><p class="minor center">点开看看，它是怎么带团队的。</p><div class="grid">'+species.map((s,i)=>'<button type="button" class="thumb" data-do="look'+i+'" style="'+colors(i)+'">'+animal(i)+'<b>'+s[0]+'</b><span class="trait">'+s[10]+'</span></button>').join('')+'</div>'+btn(origin==='home'?'去测测我是哪只':origin==='quiz'?'继续答题':'回我的结果',origin==='home'?'start':'return')
@@ -301,8 +304,18 @@ async function savePoster(a){
  if(a.isConnected)zoom(true);
 }
 
+function shareLine(i){
+ if(state!=='result')return species[i][4]
+ let best=0,msg=species[i][4]
+ for(let k=0;k<6;k++){
+  const opt=questions[k][1][answers[k]]
+  if(opt&&opt[0]===i&&opt[2]>best&&opt[3]){best=opt[2];msg=opt[3]}
+ }
+ return msg
+}
+
 function captionCard(i,guess){
- const msg=guess?['猜猜我是哪只？只报字母，咱们不翻旧账。','凭你对我的了解，选一个。知道得太多的朋友请克制。','三选一，猜猜我是哪只？答对没奖，答错我假装没看见。'][i%3]:species[i][4];
+ const msg=guess?['猜猜我是哪只？只报字母，咱们不翻旧账。','凭你对我的了解，选一个。知道得太多的朋友请克制。','三选一，猜猜我是哪只？答对没奖，答错我假装没看见。'][i%3]:shareLine(i);
  return '<div class="copy"><div class="row"><strong>朋友圈配文</strong>'+btn('复制文案','copy','copybtn')+'</div><p id="caption">'+msg+'</p></div>'
 }
 async function copyCaption(b){
@@ -334,6 +347,7 @@ if(state==='result'||state==='demo'){updateImage(true);}
 if(top)window.scrollTo(0,0)
 }
 app.addEventListener('click',e=>{
+if(locked)return;
 if(e.target.closest('#save')){
  if(e.target.closest('#save').hasAttribute('aria-disabled')){e.preventDefault();return}
  if(chinaDay()!==lastDay){e.preventDefault();updateImage(true).then(()=>{const a=document.getElementById('save');if(a&&a.href&&chinaDay()===lastDay)a.click()});return}
@@ -349,14 +363,26 @@ if(d==='home')state='home';
 if(d==='gallery'){if(state!=='demo'){origin=state}state='gallery'}
 if(d==='return'){state=origin;if(origin==='result'){selected=rank(answers)[0];tab=0}}
 if(d.startsWith('look')){selected=+d.slice(4);tab=0;state='demo'}
-if(d.startsWith('pick')){
-answers[step]=+d.slice(4);draw(false);
-const go=app.querySelector('[data-do="next"]');go.focus({preventScroll:true});go.scrollIntoView({block:'nearest'});return
+if(d.startsWith('pick')&&state==='quiz'){
+ if(locked)return
+ const value=Number(d.slice(4))
+ if(!questions[step][1][value])return
+ locked=true
+ answers[step]=value
+ app.querySelectorAll('.choice').forEach(el=>{
+  el.classList.toggle('picked',el===b);el.setAttribute('aria-pressed',String(el===b))
+ })
+ const keyboard=e.detail===0
+ setTimeout(()=>{
+  locked=false
+  if(step+1<questions.length)step++
+  else {selected=rank(answers)[0];tab=0;state='result'}
+  draw()
+  if(keyboard)app.querySelector('h2, .tabs .on')?.focus({preventScroll:true})
+ },175)
+ return
 }
-if(d==='prev'&&step>0)step--;
-if(d==='next'&&answers[step]!==undefined){
-if(step<8)step++;else{selected=rank(answers)[0];tab=0;state='result'}
-}
+if(d==='prev'&&step>0)step--
 if(d==='card')tab=0;if(d==='guess')tab=1;
 draw()
 });
