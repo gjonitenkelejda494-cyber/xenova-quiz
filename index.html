@@ -52,9 +52,7 @@ mark{display:inline-block;background:linear-gradient(0deg,transparent 9%,#ffda79
 .tabs .on{background:white;box-shadow:0 1px 4px #4a39141a}
 .share{width:100%;max-width:400px;box-shadow:0 4px 12px #63523f10;margin:0 auto;aspect-ratio:1620/2520}
 .tip{font-size:13px;text-align:center;margin:11px 0;color:#665b4f}
-.copy{margin:18px 0 14px;padding:16px;border-radius:17px}
-.copy p{margin-top:8px;font-size:16px;user-select:text}
-.copy strong,.private strong{font-size:15px;color:var(--deep)}
+.private strong{font-size:15px;color:var(--deep)}
 .private{font-size:15px;border-radius:17px;padding:16px 17px;background:var(--tint);margin:16px 0}
 .private p{margin:6px 0 0}
 details{margin:14px 0;background:#fff;border-radius:16px;border:1px solid var(--border);padding:15px 14px}
@@ -97,7 +95,7 @@ nav b:before{content:"✦";color:#c48726;padding-right:5px}
 .classbox summary::-webkit-details-marker{display:none}
 .classbox summary:after{content:'＋';color:var(--deep);font-weight:400;font-size:21px}
 .classbox[open] summary:after{content:'−'}
-.classbox small{display:block;color:#746962;margin-top:4px;font-size:13px;font-weight:400}
+
 .classbox p{padding:0 16px;margin:0 0 15px}
 .classbox p b{font-size:16px;display:block;margin:0 0 4px;color:var(--deep)}
 .classbox .course-art{display:block;width:100%;height:auto;margin:0 auto}
@@ -106,13 +104,20 @@ nav b:before{content:"✦";color:#c48726;padding-right:5px}
 #viewer{position:fixed;inset:0;z-index:5;background:#0c0e15;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #viewer img{width:100%;margin:auto;max-width:1080px}
 #viewer button{background:#fffdf7;color:#292820;position:fixed;right:14px;top:max(15px,env(safe-area-inset-top));padding:6px 16px;border-radius:40px;border:1px solid #0001;box-shadow:0 2px 18px #0002;font-size:14px}
-@media(max-width:360px){.class-title{font-size:16px}.classbox small{font-size:12px}.classbox summary{padding:13px 11px}}
+@media(max-width:360px){.class-title{font-size:16px}.classbox summary{padding:13px 11px}}
 @media(hover:hover){.tabs button:hover,.classbox summary:hover{background:#fffcf6}}
+#viewer[data-save]{display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(36,31,28,.94);padding:calc(env(safe-area-inset-top,0px) + 55px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);gap:12px}
+#viewer[data-save] .full-art{width:auto;max-height:calc(100% - 44px);min-height:0;max-width:100%;object-fit:contain;margin:0;border-radius:6px}
+#viewer[data-save] p{font-size:15px;color:#fff}
+#viewer[data-save] button{top:calc(10px + env(safe-area-inset-top,0px));font-size:14px;padding:4px 13px}
+.classbox .class-title{font:650 clamp(14px,4.2vw,18px)/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+.classbox summary{padding:16px 14px}
+#save{margin:14px 0 15px}
 </style></head><body>
 <main id="app"></main>
 <noscript>请用浏览器打开文件，并允许页面运行 JavaScript。</noscript>
 <script>
-const species=[["顺手牵头羊","没人起头时，你总能带着大家干起来。","这事我牵头，咱们一起干。",["新项目刚启动，你按大伙儿的长处分好工，","自己先挑了最难的那一件。","群名还没来得及改，活儿已经干上了。"],"看见群里有人说“要不咱们……”，我的手已经伸向白板笔了。","你能让大家知道从哪儿开始，也愿意先扛起难的那一块。下次可以把牵头的机会留给想试试的人，你来帮他解决最难的那一步。",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你能让每个人都有机会说上话。","刚才你想说什么来着？",["会上两个方案争得难分难解。","你问一直没插上话的小陈：“你怎么看？”","最后，大家全票通过了第三个方案。"],"我这个端水豚，端着端着，把第三个方案端出来了。","你能发现谁有想法却还没开口。下次碰到争论，先让大家各写一条建议再讨论，说不定还有第四个好主意。",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"我们公司那位最晚下班的，还得自己回去充电。","你善于换个角度，把普通的事讲得有意思。下次冒出好几个点子时，可以请团队挑一个，用半小时做个小样。",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你多问一句，全组少改八版。","等一下，咱们问清楚了吗？",["客户说：“你们这份方案有点大。”","你问：“是预算大，还是文件大？”","“邮箱发不出去。”全组准点下班。"],"今天也靠多问一句，保住了大家的晚饭时间。","你能听出一句话里有几种意思。开始分工前，先和对方确认到底要解决什么，大家就能把力气花在点子上。",2,"ffe4db","903d28","ff9274","问得准"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，从今年的到我刚毕业的都有。”"],"大家轻装上阵的秘密，是我的包有点重。","你擅长把意外想在前头。下次把你准备的备用清单发给大家，一人认领一样。你也能背个小包了。",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸得具体，新人越讲越有底气。","这张图讲得真清楚！",["新人第一次汇报，讲完问你：“还行吗？”","你说：“这张图，能借我给客户讲讲吗？”","他回：“图可以借，人也可以。”"],"本来想借一张图，顺便借到了一位主讲人。","你能说清楚一个人究竟哪里做得好，让他知道自己的长处。下一次，真可以请他亲自去讲那张图。",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"通讯录里到底有多少人我记不清。谁适合跟谁一起干点事，我倒记得。","你能从一个具体需求想到合适的人。介绍双方认识时，说清楚为什么想到他们俩，后面聊起来就顺了。",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"临场发挥得好，观众还以为是精心设计的。","你在意外面前能迅速找出一件眼下能做的事。顺手告诉团队谁接着做什么，就能把你的镇定传给大家。",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议，明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"本来想写八百字说说我为什么是准点散会鸽。算了，散会。","你听得出大家讨论了半天，还有哪件事没定。结束前再用半分钟说清谁来做、什么时候做完，往往还能少开一次会。",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
+const species=[["顺手牵头羊","没人起头时，你总能带着大家干起来。","这事我牵头，咱们一起干。",["新项目刚启动，你按大伙儿的长处分好工，","自己先挑了最难的那一件。","群名还没来得及改，活儿已经干上了。"],"","你能让大家知道从哪儿开始，也愿意先扛起难的那一块。下次可以把牵头的机会留给想试试的人，你来帮他解决最难的那一步。",0,"dceefa","285677","7ab5e6","会带头"],["端水豚","你能让每个人都有机会说上话。","刚才你想说什么来着？",["会上两个方案争得难分难解。","你问一直没插上话的小陈：“你怎么看？”","最后，大家全票通过了第三个方案。"],"","你能发现谁有想法却还没开口。下次碰到争论，先让大家各写一条建议再讨论，说不定还有第四个好主意。",1,"e9e5fb","49407f","aea1ef","会听意见"],["头脑风豹","预算可以少，你的点子可不少。","要不，咱们换个拍法？",["团队要拍招聘短片，你出了个主意。","片名叫《公司里谁下班最晚》。","镜头一转，扫地机器人还在加班。"],"","你善于换个角度，把普通的事讲得有意思。下次冒出好几个点子时，可以请团队挑一个，用半小时做个小样。",2,"fff0c4","774814","f6c95d","点子多"],["等一虾","你多问一句，全组少改八版。","等一下，咱们问清楚了吗？",["客户说：“你们这份方案有点大。”","你问：“是预算大，还是文件大？”","“邮箱发不出去。”全组准点下班。"],"","你能听出一句话里有几种意思。开始分工前，先和对方确认到底要解决什么，大家就能把力气花在点子上。",2,"ffe4db","903d28","ff9274","问得准"],["以防万一袋鼠","你一说“我带了”，全队就踏实了。","放心，我这儿还有个备用的。",["上台前，同事急问：“有转接头吗？”","你拉开包，掏出整整一排。","“挑吧，从今年的到我刚毕业的都有。”"],"","你擅长把意外想在前头。下次把你准备的备用清单发给大家，一人认领一样。你也能背个小包了。",0,"ffecd5","804425","efb279","准备周全"],["捧场海豹","你夸得具体，新人越讲越有底气。","这张图讲得真清楚！",["新人第一次汇报，讲完问你：“还行吗？”","你说：“这张图，能借我给客户讲讲吗？”","他回：“图可以借，人也可以。”"],"","你能说清楚一个人究竟哪里做得好，让他知道自己的长处。下一次，真可以请他亲自去讲那张图。",1,"e0efff","2a4c75","91bdf3","会鼓励人"],["人脉章鱼","团队缺什么人，你总能牵上线。","我正好认识一位。",["同事问：“能找到会说四川话的配音吗？”","你翻了翻通讯录，抬头问：","“要成都的，还是乐山的？”"],"","你能从一个具体需求想到合适的人。介绍双方认识时，说清楚为什么想到他们俩，后面聊起来就顺了。",1,"ffe6f0","8d345a","f099bc","会牵线"],["不慌陆龟","越是临时出状况，你越稳得住场。","别急，咱们先这么来。",["直播刚开场，提词器突然黑了。","你接过话筒：“咱们先答观众提问。”","弹幕刷屏：“这直播好，上来就说重点！”"],"","你在意外面前能迅速找出一件眼下能做的事。顺手告诉团队谁接着做什么，就能把你的镇定传给大家。",0,"ebf4cf","425d28","a8cd64","稳得住场"],["准点散会鸽","你最擅长用一句话，省掉一场会。","咱们今天要定哪件事？",["有人提议，明天开个会，","专门讨论一下怎么才能少开会。","你回了四个字：“从这次起。”"],"","你听得出大家讨论了半天，还有哪件事没定。结束前再用半分钟说清谁来做、什么时候做完，往往还能少开一次会。",2,"e7eafb","404a79","9ca7ed","办事干脆"]];
 const questions=[["你在群里问“晚上吃什么”，五个人全回了“随便”。你会回哪句？",[[0,"“那就老地方，六点半。我来订桌，能到的扣个 1。”"],[3,"“我确认一下，你们说的随便，包括楼下那家沙县吗？”"],[1,"“小刘能吃辣吗？老张带孩子吗？小王下班过来远不远？”"],[8,"“吃火锅。不同意的直接报店名，光说不吃不算。”"]]],["你去帮朋友搬家。一开门，客厅里全是纸箱，连个落脚的地方都没有。你会说什么？",[[4,"“剪刀、胶带、记号笔我都带了。你说，先拆哪个？”"],[5,"“这都是你一个人打包的？搬家公司真该请你当师傅！”"],[6,"“我认识个搬家师傅，上次连我家的钢琴都搬上去了。要不叫他来？”"],[2,"“这两箱书先别拆，铺块桌布，咱就有饭桌了。”"]]],["朋友在群里发了个两百块的大红包。你抢到一分钱。你会干吗？",[[7,"收下。反正这一秒钟，我也没干别的。"],[2,"截图发群里：“这笔巨款，存三年定期合适吗？”"],[5,"发个占半个屏幕的“谢谢老板”，再配六朵玫瑰。"],[3,"点开领取详情。钱可以少，得知道谁拿走了大头。"]]],["家族群里，你妈连发两条 59 秒的语音。你的第一反应是？",[[8,"直接打过去：“妈，您就说让我买啥，买几斤？”"],[4,"先戴耳机，再把音量调到最小。"],[7,"先不点开。凭经验，过一会儿她还会补一句。"],[0,"我先听，听完给全家发个文字版。"]]],["公园里，两位大爷下棋。你看了十分钟，一颗棋子都没动。你会干吗？",[[2,"拍段视频，配上字幕“没卡，他俩还在想”。"],[7,"找个小板凳坐下。我倒要看看，这步棋能想多久。"],[3,"小声问一句：“现在该谁走了？”"],[5,"好不容易等到一位大爷动了棋子，赶紧喊声“好棋！”"]]],["你和三个朋友刚逛完商场，门外下起了大雨，谁也没带伞。你会怎么办？",[[1,"看谁穿得最少，赶紧把人往里拉：“别站风口，我这儿暖和。”"],[6,"给在楼上上班的老王打电话：“借把伞呗，最好能装下四个人。”"],[0,"“我来叫车，你们去取寄存的包，咱们地下车库见。”"],[7,"找个地方坐下：“刚才谁说想再逛一会儿来着？机会来了。”"]]],["朋友头一回烤蛋糕，中间塌了个大坑。他端出来问“是不是挺失败的？”你怎么接？",[[5,"先尝一口：“这边烤得焦焦的最好吃！这块归我了啊。”"],[1,"“你忙活半天了，先坐下。喜欢吃软的还是脆的？你先挑。”"],[2,"“把冰淇淋倒进去。现在它叫火山蛋糕。”"],[4,"“等我一下。我带了奶油和草莓，正好填上。”"]]],["玩密室逃脱，六个人在第一间屋里找了半天线索，连门都没打开。你准备怎么办？",[[3,"“等一下，刚才大家都在推，有人拉过吗？”"],[8,"按铃要提示。咱们买的是一小时，可不能全用在第一间。"],[4,"掏出刚进门时拿的小本子。我把开场那段话记下来了。"],[6,"“带咱们进来的小哥我认识。我问问他。”"]]],["约好九点出发去郊游。八点五十九分，朋友在群里发了张被窝照，问“我还来得及吗？”你回什么？",[[6,"“你楼上老周也去，我让他顺路捎上你。”"],[0,"“你去洗脸。小李叫车，我买早饭。十分钟后楼下见。”"],[8,"“我们先走，定位发你了。到了直接来找我们。”"],[1,"“还有谁没出门？正好凑一车。”"]]]];
 const classes=[["刘学政","识己识人","为什么有人爱牵头，有人习惯先把细节想全？刘学政老师会用盖洛普优势，和你聊聊自己擅长什么、怎么给团队分工。"],["夏鹏","信任与协作","明明是好心提醒，怎么一开口就让人不想听了？夏鹏老师会从真诚、逻辑和共情三个方面，聊聊怎样把话说开、把事情谈拢。"],["张卓","组织机会","每天都忙得很，哪些事值得你主动争取？张卓老师会用职场跃迁七步法，和你一起梳理组织机会地图和贵人地图。"]];
 function rank(answers){
@@ -124,7 +129,7 @@ function rank(answers){
 }
 function candidates(i){return [0,3,6].map(x=>i%3+x)}
 
-const media={"cards":["art1.jpg","art2.jpg","art3.jpg","art4.jpg","art5.jpg","art6.jpg","art7.jpg","art8.jpg","art9.jpg","art10.jpg","art11.jpg","art12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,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","course":"course.png"};
+const media={"cards":["square1.jpg","square2.jpg","square3.jpg","square4.jpg","square5.jpg","square6.jpg","square7.jpg","square8.jpg","square9.jpg","square10.jpg","square11.jpg","square12.jpg"],"animals":["animal1.jpg","animal2.jpg","animal3.jpg","animal4.jpg","animal5.jpg","animal6.jpg","animal7.jpg","animal8.jpg","animal9.jpg"],"test":"data:image/png;base64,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","course":"course.png"};
 // All dates refer to calendar days in Hangzhou (UTC+8).
 const START=Date.UTC(2026,11,26)/86400000;
 const chinaDay=(now=Date.now())=>Math.floor((now+28800000)/86400000);
@@ -149,12 +154,12 @@ async function makePoster(id,day=chinaDay()){
  ctx.font='500 48px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
  ctx.textAlign='left';ctx.textBaseline='middle';
  ctx.globalAlpha=0.90;
- ctx.fillText('·   '+eventText(day),423,2117,live?351:555);
+ ctx.fillText('·   '+eventText(day),423,2156,live?351:555);
  ctx.globalAlpha=1;
  ctx.imageSmoothingEnabled=false;
- ctx.drawImage(code,1181,2061,315,315);
+ ctx.drawImage(code,1181,2092,315,315);
  if(live){
-   ctx.drawImage(live,799,2061,315,315);
+   ctx.drawImage(live,799,2092,315,315);
    ctx.font='600 44px "PingFang SC",sans-serif';
    ctx.textAlign='center';ctx.fillText('扫码预约直播',956,2440,315)
  }
@@ -210,8 +215,6 @@ const wishes=[
 ["愿你们把难题聊成好主意，","再把庆功宴吃成家常便饭。"]
 ]
 ;
-const guessLine='你觉得我带团队时最像哪只？只报字母，不许翻旧账。';
-function copyText(){return tab?guessLine:species[selected][4]}
 function nav(){
 const gallery=state==='gallery',demo=state==='demo';
 return '<nav><b>管理者珍稀物种图鉴</b>'+btn(gallery?'返回':demo?'回图鉴':'翻图鉴',gallery?'return':'gallery','navBtn')+'</nav>'}
@@ -228,20 +231,25 @@ function gallery(){
 return '<h2 class="title"><mark>九只都到齐了</mark></h2><p class="minor center">点开看看，它是怎么带团队的。</p><div class="grid">'+species.map((s,i)=>'<button type="button" class="thumb" data-do="look'+i+'" style="'+colors(i)+'">'+animal(i)+'<b>'+s[0]+'</b><span class="trait">'+s[10]+'</span></button>').join('')+'</div>'+btn(origin==='home'?'去测测我是哪只':origin==='quiz'?'继续答题':'回我的结果',origin==='home'?'start':'return')
 }
 function courseDetails(cls){
- return '<details class="classbox"><summary><span><span class="class-title">《超能管理者》线下课</span><small>12 月 26–27 日 · 杭州 · 两天一夜</small></span></summary>'+
- '<p><b>跟着'+cls[0]+'老师聊聊「'+cls[1]+'」</b>'+cls[2]+'</p>'+
+ return '<details class="classbox"><summary><span class="class-title">跟着'+cls[0]+'老师聊聊「'+cls[1]+'」</span></summary>'+
+ '<p>'+cls[2]+'</p>'+
  btn('放大看完整课程安排','zoom','textbtn')+
  '<img class="course-art" alt="《超能管理者》招生海报，含三位讲师介绍、两天一夜课程安排及班主任企微二维码">'+
  '<div class="minor center">长按海报末尾的二维码，可咨询班主任。</div></details>'
 }
 function closeViewer(){
  const view=document.getElementById('viewer');if(!view)return;
- view.remove();document.body.style.overflow='';document.querySelector('[data-do="zoom"]')?.focus({preventScroll:true})
+ const trigger=view.dataset.save?'#save':'[data-do="zoom"]';
+ view.remove();document.body.style.overflow='';document.querySelector(trigger)?.focus({preventScroll:true})
 }
-function zoom(){
+function zoom(saving=false){
+ if(document.getElementById('viewer'))return;
  const layer=document.createElement('div');layer.id='viewer';layer.role='dialog';
- layer.setAttribute('aria-label','线下课招生海报');layer.setAttribute('aria-modal','true');
- layer.innerHTML='<img class="full-art" src="'+media.course+'" alt="《超能管理者》课程安排及报名咨询"><button type="button">收起 ×</button>';
+ layer.setAttribute('aria-label',saving?'保存海报':'线下课招生海报');layer.setAttribute('aria-modal','true');
+ const title=saving?'长按图片，选择「保存图片」':'《超能管理者》课程安排及报名咨询';
+ const url=saving?document.getElementById('sharepic').src:media.course;
+ if(saving)layer.dataset.save='1';
+ layer.innerHTML='<img class="full-art" src="'+url+'" alt="'+title+'">'+(saving?'<p>'+title+'</p>':'')+'<button type="button">'+(saving?'关闭':'收起')+' ×</button>';
  document.body.appendChild(layer);document.body.style.overflow='hidden';
  const btn=layer.querySelector('button');btn.onclick=closeViewer;btn.focus({preventScroll:true})
 }
@@ -251,37 +259,41 @@ app.addEventListener('toggle',e=>{
  const pic=e.target.querySelector('.course-art');
  if(!pic.getAttribute('src')||(pic.complete&&!pic.naturalWidth))pic.src=media.course;
 },true);
+async function savePoster(a){
+ if(navigator.canShare && navigator.share && typeof File!=='undefined'){
+   try{
+     const bytes=Uint8Array.from(atob(a.href.split(',')[1]), c=>c.charCodeAt(0));
+     const data={files:[new File([bytes],a.download,{type:'image/jpeg'})]};
+     if(navigator.canShare(data)){await navigator.share(data);return}
+   }catch(err){if(err.name==='AbortError')return}
+ }
+ if(a.isConnected)zoom(true);
+}
 
 function result(){
 const i=selected,s=species[i],pic=tab?9+i%3:i,cls=classes[s[6]],demo=state==='demo',t=tab?'猜猜卡'+(i%3+1):s[0];
 const desc=tab?'猜猜我最像哪一只？'+candidates(i).map(x=>species[x][0]+'，'+species[x][10]).join('、'):s[0]+'。'+s[1]+s[3].join('')+wishes[i].join('');
 return '<section style="'+colors(i)+'"><div class="tabs">'+btn(demo?'物种卡样张':'我的物种卡','card',tab?'':'on')+btn('让朋友猜','guess',tab?'on':'')+'</div>'+
-'<div class="sharebox"><img class="share" id="sharepic" style="visibility:hidden" data-pic="'+pic+'" data-desc="'+desc+'" alt="'+desc+'"><div id="loadtip" aria-live="polite">'+(tab?'正在生成猜猜卡…':'正在写下你的寄语…')+'</div></div><p class="tip">'+(tab?'这张没写答案。等朋友猜完，再发物种卡。':'长按海报可保存，不会显示你的答题记录。')+'</p>'+
-'<a class="action" id="save" aria-disabled="true" download="管理者珍稀物种图鉴-'+t+'.jpg">保存'+(tab?'猜猜卡':'物种卡')+'</a>'+
-'<div class="paper copy"><div class="row"><strong>朋友圈配文</strong>'+btn('复制文案','copy','textbtn')+'</div><p id="caption">'+copyText()+'</p></div>'+
+'<div class="sharebox"><img class="share" id="sharepic" style="visibility:hidden" data-pic="'+pic+'" data-desc="'+desc+'" alt="'+desc+'"><div id="loadtip" aria-live="polite">'+(tab?'正在生成猜猜卡…':'正在写下你的寄语…')+'</div></div>'+
+'<a class="action" id="save" aria-disabled="true" download="管理者珍稀物种图鉴-'+t+'.jpg">保存海报</a>'+
 (!demo&&!tab?'<div class="private"><strong>带团队时的你 · 仅自己可见</strong><p>你的口头禅是“'+s[2]+'”</p><p>'+s[5]+'</p></div>'+courseDetails(cls):'')+
-btn(demo?'回到图鉴':'重新测一次',demo?'gallery':'start','ghost')+'<p class="foot">星途天下 · 趣味小测，仅供娱乐<br>海报按生成当天的北京时间显示倒计时。</p></section>'
+btn(demo?'回到图鉴':'重新测一次',demo?'gallery':'start','ghost')+'<p class="foot">星途天下 · 趣味小测，仅供娱乐<br>海报倒计时按生成当天计算。</p></section>'
 }
 function draw(top=true){
 app.innerHTML=nav()+({home,quiz:question,gallery,demo:result,result})[state]();
-if(state==='result'||state==='demo'){updateImage(true);if(/MicroMessenger/i.test(navigator.userAgent))document.getElementById('save').textContent='查看微信保存方法'}
+if(state==='result'||state==='demo'){updateImage(true);}
 if(top)window.scrollTo(0,0)
-}
-async function copy(b){
-try{await navigator.clipboard.writeText(copyText());b.textContent='已复制'}
-catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('caption'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)sel.removeAllRanges();b.textContent=ok?'已复制':'请手动复制'}
 }
 app.addEventListener('click',e=>{
 if(e.target.closest('#save')){
  if(e.target.closest('#save').hasAttribute('aria-disabled')){e.preventDefault();return}
  if(chinaDay()!==lastDay){e.preventDefault();updateImage(true).then(()=>{const a=document.getElementById('save');if(a&&a.href&&chinaDay()===lastDay)a.click()});return}
- if(/MicroMessenger/i.test(navigator.userAgent)){e.preventDefault();document.querySelector('.sharebox').scrollIntoView({block:'center'});document.querySelector('.tip').textContent='微信里请长按上方海报，选择“保存图片”。';}
+ if(/MicroMessenger/i.test(navigator.userAgent)){e.preventDefault();savePoster(e.target.closest('#save'))}
  return
 }
 const b=e.target.closest('button[data-do]');if(!b)return;const d=b.dataset.do;
 if(d==='zoom'){zoom();return}
 if(d==='retry'){updateImage(true);return}
-if(d==='copy'){copy(b);return}
 if(d==='start'){answers=[];step=0;state='quiz';selected=-1;tab=0}
 if(d==='home')state='home';
 if(d==='gallery'){if(state!=='demo'){origin=state}state='gallery'}
